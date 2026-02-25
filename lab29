@@ -1,0 +1,22 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+from google.colab import files
+
+uploaded = files.upload()
+df = pd.read_csv(list(uploaded.keys())[0])
+
+corr = df.corr()
+plt.figure(figsize=(8,6))
+sns.heatmap(corr, annot=True, cmap='coolwarm', center=0)
+plt.title("Correlation Matrix")
+plt.show()
+
+for i in range(len(corr.columns)):
+    for j in range(i+1, len(corr.columns)):
+        col1, col2 = corr.columns[i], corr.columns[j]
+        if abs(corr.iloc[i,j]) > 0.7:
+            plt.figure(figsize=(6,4))
+            sns.scatterplot(data=df, x=col1, y=col2)
+            plt.title(f"{col1} vs {col2} (r={corr.iloc[i,j]:.2f})")
+            plt.show()
